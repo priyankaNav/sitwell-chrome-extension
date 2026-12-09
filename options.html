@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>SitWell settings</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+    section { margin-top: 18px; }
+    .pain-grid { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start; }
+    .pain-row { display: grid; grid-template-columns: 140px 1fr 28px; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; }
+    .pain-row.selected { background: var(--accent-soft); }
+    .pain-row output { text-align: right; font-variant-numeric: tabular-nums; }
+    input[type=range] { width: 100%; accent-color: var(--accent); }
+    .q { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; }
+    .q input { margin-top: 3px; }
+    .form { display: grid; grid-template-columns: 220px 1fr; gap: 12px 16px; align-items: center; }
+    .days { display: flex; gap: 6px; flex-wrap: wrap; }
+    .days label { border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; cursor: pointer; }
+    .days input { margin-right: 4px; }
+    input[type=number], input[type=time], select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
+    input[type=number] { width: 80px; }
+    #toast { position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; }
+    #toast.show { opacity: 1; }
+    .hurt-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+    @media (max-width: 640px) { .pain-grid, .form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>SitWell settings</h1>
+  <p class="muted">Gentle posture reminders and seated stretches. Everything stays in this browser.</p>
+
+  <section class="card" id="safetyCard">
+    <h2>Quick safety check</h2>
+    <p class="muted small">These stretches are for everyday desk stiffness. Tick anything that applies to you:</p>
+    <label class="q"><input type="checkbox" id="rf1" /> <span>Numbness, tingling or weakness in your arms, hands or legs</span></label>
+    <label class="q"><input type="checkbox" id="rf2" /> <span>Pain that shoots or spreads down an arm or a leg</span></label>
+    <label class="q"><input type="checkbox" id="rf3" /> <span>Pain from a recent injury or fall, or pain that's severe or steadily getting worse</span></label>
+    <div class="warn" id="rfWarn" style="display:none;margin-top:10px">
+      <p><b>Please check with a doctor or physiotherapist before using these stretches.</b> These symptoms can point to something more than desk stiffness, such as a pinched nerve.</p>
+      <label class="q"><input type="checkbox" id="rfAck" /> <span>I've been checked, or I understand and will only do the gentlest movements</span></label>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="primary" id="saveSafety">Save</button><span class="muted small" id="safetyDone"></span></div>
+  </section>
+
+  <section class="card">
+    <h2>Where does it hurt?</h2>
+    <p class="muted small">Click an area or use the sliders (0 = fine, 10 = a lot). Stretch breaks focus on the areas you rate highest.</p>
+    <div class="pain-grid">
+      <div id="figure"></div>
+      <div id="painRows"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Schedule</h2>
+    <div class="form">
+      <span>Work days</span>
+      <div class="days" id="days"></div>
+      <span>Work hours</span>
+      <div class="row"><input type="time" id="workStart" /> to <input type="time" id="workEnd" /></div>
+      <span>Posture check every</span>
+      <div class="row"><input type="number" id="postureEvery" min="10" max="90" step="5" /> <span class="muted">active minutes</span></div>
+      <span>Stretch break every</span>
+      <div class="row"><input type="number" id="stretchEvery" min="20" max="180" step="5" /> <span class="muted">active minutes</span></div>
+      <span>Stretches per break</span>
+      <select id="stretchesPerBreak"><option>2</option><option>3</option><option>4</option></select>
+      <span>Play notification sound</span>
+      <label class="switch"><input type="checkbox" id="sound" /><span></span></label>
+      <span>Hold reminders in meetings &amp; full screen</span>
+      <label class="switch"><input type="checkbox" id="holdInMeetings" /><span></span></label>
+    </div>
+    <p class="muted small" style="margin-top:12px">"Active minutes" means minutes you're actually using the computer. Being away 5+ minutes counts as a break and restarts the timers. Meeting detection covers Google Meet, Zoom and Teams in the browser.</p>
+  </section>
+
+  <section class="card">
+    <h2>Stretches you said hurt</h2>
+    <p class="muted small">Press "This hurts" twice on a stretch and it's never suggested again.</p>
+    <div id="hurtList"></div>
+  </section>
+
+  <section class="card">
+    <h2>Data</h2>
+    <button id="resetStats">Reset stats &amp; streak</button>
+  </section>
+</main>
+<div id="toast">Saved</div>
+<script type="module" src="options.js"></script>
+</body>
+</html>

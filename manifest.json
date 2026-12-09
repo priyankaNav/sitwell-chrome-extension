@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "SitWell – posture & desk stretches",
+  "version": "1.0.0",
+  "description": "Gentle posture reminders and short seated stretches picked for where you hurt. No camera, no account, nothing leaves your browser.",
+  "permissions": ["alarms", "notifications", "storage", "idle"],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "https://*.zoom.us/*",
+    "https://teams.microsoft.com/*",
+    "https://teams.live.com/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SitWell",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "options_page": "options.html",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}

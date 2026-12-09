@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Stretch break · SitWell</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { padding: 18px; min-height: 100vh; display: flex; flex-direction: column; }
+    .top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; }
+    .progress { display: flex; gap: 4px; }
+    .progress i { width: 22px; height: 4px; border-radius: 2px; background: var(--line); }
+    .progress i.done { background: var(--accent); }
+    .figure { display: flex; justify-content: center; margin: 6px 0; }
+    .figure .body { max-width: 150px; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag { font-size: 11px; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 10px; }
+    ol { padding-left: 20px; margin: 6px 0 10px; }
+    ol li { margin-bottom: 4px; }
+    .timer { display: flex; align-items: center; gap: 14px; margin: 8px 0 14px; }
+    .ring { width: 72px; height: 72px; flex: none; }
+    .ring circle { fill: none; stroke-width: 6; }
+    .ring .bg { stroke: var(--line); }
+    .ring .fg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1s linear; transform: rotate(-90deg); transform-origin: 50% 50%; }
+    .ring text { font-size: 20px; font-weight: 600; fill: var(--text); }
+    .side { font-weight: 600; }
+    .actions { display: flex; gap: 8px; margin-top: auto; }
+    .actions button { flex: 1; }
+    .center { text-align: center; margin: auto 0; }
+    .caution { font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="break.js"></script>
+</body>
+</html>
