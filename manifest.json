@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SitWell – posture & desk stretches",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Gentle posture reminders and short seated stretches picked for where you hurt. No camera, no account, nothing leaves your browser.",
   "permissions": ["alarms", "notifications", "storage", "idle"],
   "host_permissions": [

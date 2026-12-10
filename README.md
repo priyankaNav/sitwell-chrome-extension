@@ -16,6 +16,7 @@ No camera, no account. Everything is stored in your browser only.
 - **Stretch break** every 50 active minutes: 2–4 gentle seated stretches, about 2 minutes, weighted toward the areas you rated.
 - Only counts time you're actually at the computer. Being away 5+ minutes restarts the timers.
 - Holds reminders while you're in full screen or on Google Meet / Zoom / Teams in the browser.
+- Each stretch has a simple drawing that switches between the start position and the stretch, with the worked area highlighted.
 - **This hurts** button on every stretch. Press it twice for the same stretch and it won't be suggested again.
 - Pause for 1 hour or the rest of the day, plus a daily count and streak in the popup.
 

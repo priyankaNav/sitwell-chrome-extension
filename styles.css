@@ -69,3 +69,24 @@ button.link { border: none; background: none; color: var(--accent); padding: 0; 
 .switch span::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
 .switch input:checked + span { background: var(--accent); }
 .switch input:checked + span::before { transform: translateX(18px); }
+
+/* stretch illustrations */
+:root { --fig: #5d6762; --chair: #d8d4cb; }
+@media (prefers-color-scheme: dark) { :root { --fig: #b9c2be; --chair: #3a403d; } }
+.stretch-fig { width: 100%; display: block; }
+.stretch-fig .seg { fill: none; stroke: var(--fig); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.stretch-fig .seg.hl { stroke: var(--highlight); }
+.stretch-fig .far { opacity: .4; }
+.stretch-fig .hand { fill: var(--fig); }
+.stretch-fig .hand.hl { fill: var(--highlight); }
+.stretch-fig .head { fill: var(--card); stroke: var(--fig); stroke-width: 5; }
+.stretch-fig .eye { fill: var(--fig); }
+.stretch-fig .finger { stroke: var(--highlight); stroke-width: 3.5; stroke-linecap: round; }
+.stretch-fig .chair line { stroke: var(--chair); stroke-width: 5; stroke-linecap: round; }
+.stretch-fig .arrow { fill: none; stroke: #e07a3f; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 4 3; }
+.stretch-fig .ahead { fill: #e07a3f; }
+.stretch-fig.animate .fa { animation: sw-fa 4s infinite; }
+.stretch-fig.animate .fb { animation: sw-fb 4s infinite; }
+@keyframes sw-fa { 0%, 35% { opacity: 1; } 50%, 85% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes sw-fb { 0%, 35% { opacity: 0; } 50%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .stretch-fig.animate .fa { display: none; } .stretch-fig.animate .fb { animation: none; opacity: 1; } }

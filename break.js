@@ -1,6 +1,6 @@
 import { getSettings, saveSettings, getState, saveState, bumpStat } from './lib/store.js';
 import { pickStretches } from './lib/stretches.js';
-import { bodySVG } from './lib/body.js';
+import { stretchSVG } from './lib/poses.js';
 
 const app = document.getElementById('app');
 const AREA_NAMES = { neck: 'Neck', shoulders: 'Shoulders', upperBack: 'Upper back', lowerBack: 'Lower back', wrists: 'Wrists', hips: 'Hips & legs' };
@@ -52,7 +52,7 @@ async function intro() {
       <h1>Stretch break</h1>
       <p class="muted">${list.length} gentle seated stretches · about ${Math.max(1, Math.round(secs / 60))} min</p>
       <div class="card" style="text-align:left;margin:14px 0">
-        <ol>${list.map((s) => `<li>${h(s.name)}</li>`).join('')}</ol>
+        <ul class="plan">${list.map((s) => `<li><span class="thumb">${stretchSVG(s, { animate: false })}</span>${h(s.name)}</li>`).join('')}</ul>
         <p class="muted small" style="margin:0">Move slowly. Aim for a mild pull, never pain. Breathe throughout.</p>
       </div>
       ${setupNote}
@@ -69,13 +69,12 @@ function showStretch() {
   if (!s) return done();
   segment = 0;
   paused = false;
-  const fills = Object.fromEntries(s.areas.map((a) => [a, 'var(--highlight)']));
   app.innerHTML = `
     <div class="top">
       <span>Stretch ${idx + 1} of ${list.length}</span>
       <div class="progress">${list.map((_, i) => `<i class="${i < idx ? 'done' : ''}"></i>`).join('')}</div>
     </div>
-    <div class="figure">${bodySVG(fills, { labels: false })}</div>
+    <div class="figure">${stretchSVG(s)}</div>
     <h2>${h(s.name)}</h2>
     <div class="tags">${s.areas.map((a) => `<span class="tag">${AREA_NAMES[a]}</span>`).join('')}</div>
     <ol>${s.steps.map((t) => `<li>${h(t)}</li>`).join('')}</ol>
