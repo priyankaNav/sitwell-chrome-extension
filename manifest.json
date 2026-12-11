@@ -1,21 +1,81 @@
 {
   "manifest_version": 3,
   "name": "SitWell – posture & desk stretches",
-  "version": "1.1.0",
+  "version": "1.4.0",
   "description": "Gentle posture reminders and short seated stretches picked for where you hurt. No camera, no account, nothing leaves your browser.",
-  "permissions": ["alarms", "notifications", "storage", "idle"],
-  "host_permissions": [
-    "https://meet.google.com/*",
-    "https://*.zoom.us/*",
-    "https://teams.microsoft.com/*",
-    "https://teams.live.com/*"
+  "permissions": [
+    "alarms",
+    "notifications",
+    "storage",
+    "idle",
+    "offscreen",
+    "scripting"
   ],
-  "background": { "service_worker": "background.js", "type": "module" },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
   "action": {
     "default_popup": "popup.html",
     "default_title": "SitWell",
-    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
   },
   "options_page": "options.html",
-  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://*.zoom.us/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://*.webex.com/*",
+        "https://app.slack.com/*",
+        "https://whereby.com/*"
+      ],
+      "js": [
+        "content/media-main.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://*.zoom.us/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://*.webex.com/*",
+        "https://app.slack.com/*",
+        "https://whereby.com/*"
+      ],
+      "js": [
+        "content/media-bridge.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "toggle-mute": {
+      "suggested_key": {
+        "default": "Alt+Shift+M",
+        "mac": "Alt+Shift+M"
+      },
+      "description": "Mute SitWell reminders for 1 hour (press again to unmute)"
+    }
+  }
 }

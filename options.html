@@ -61,17 +61,28 @@
       <span>Work hours</span>
       <div class="row"><input type="time" id="workStart" /> to <input type="time" id="workEnd" /></div>
       <span>Posture check every</span>
-      <div class="row"><input type="number" id="postureEvery" min="10" max="90" step="5" /> <span class="muted">active minutes</span></div>
+      <div class="row"><input type="number" id="postureEvery" min="5" max="90" step="5" /> <span class="muted">active minutes</span></div>
       <span>Stretch break every</span>
-      <div class="row"><input type="number" id="stretchEvery" min="20" max="180" step="5" /> <span class="muted">active minutes</span></div>
+      <div class="row"><input type="number" id="stretchEvery" min="5" max="180" step="5" /> <span class="muted">active minutes</span></div>
       <span>Stretches per break</span>
       <select id="stretchesPerBreak"><option>2</option><option>3</option><option>4</option></select>
-      <span>Play notification sound</span>
-      <label class="switch"><input type="checkbox" id="sound" /><span></span></label>
-      <span>Hold reminders in meetings &amp; full screen</span>
+      <span>Reminder style</span>
+      <div>
+        <select id="alertStyle">
+          <option value="strong">Card – small card on the page you’re on</option>
+          <option value="noticeable">Notification – system notification + chime</option>
+          <option value="gentle">Gentle – silent notification</option>
+        </select>
+        <div class="muted small" id="alertStyleHelp" style="margin-top:4px"></div>
+      </div>
+      <span>Play a soft chime</span>
+      <label class="switch"><input type="checkbox" id="chime" /><span></span></label>
+      <span>Try it</span>
+      <div class="row"><button id="testPosture">Test posture reminder</button><button id="testStretch">Test stretch reminder</button></div>
+      <span>Go quiet automatically during calls &amp; screen sharing</span>
       <label class="switch"><input type="checkbox" id="holdInMeetings" /><span></span></label>
     </div>
-    <p class="muted small" style="margin-top:12px">"Active minutes" means minutes you're actually using the computer. Being away 5+ minutes counts as a break and restarts the timers. Meeting detection covers Google Meet, Zoom and Teams in the browser.</p>
+    <p class="muted small" style="margin-top:12px">On a Mac, notifications only stay on screen if Chrome's style is set to <b>Alerts</b> (System Settings → Notifications → Google Chrome). The Card style doesn't depend on this. "Active minutes" means minutes you're actually using the computer. Being away 5+ minutes counts as a break and restarts the timers. Automatic mute works for calls and screen sharing in Google Meet, Zoom, Teams, Webex, Slack huddles and Whereby in the browser. For desktop apps, use <b>Quiet for 1 hour</b> in the popup or the shortcut <b>Alt+Shift+M</b> (Option+Shift+M on Mac), which mutes for 1 hour. You can change the shortcut at chrome://extensions/shortcuts. Muted reminders aren't skipped: they show once the mute or meeting ends.</p>
   </section>
 
   <section class="card">

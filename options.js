@@ -1,6 +1,7 @@
 import { AREAS, getSettings, saveSettings } from './lib/store.js';
 import { bodySVG, painColor } from './lib/body.js';
 import { byId } from './lib/stretches.js';
+import { toastMain } from './lib/toast.js';
 
 const $ = (id) => document.getElementById(id);
 let settings;
@@ -91,7 +92,7 @@ function renderSchedule() {
       save({ [id]: $(id).value });
     };
   }
-  for (const [id, min, max] of [['postureEvery', 10, 90], ['stretchEvery', 20, 180]]) {
+  for (const [id, min, max] of [['postureEvery', 5, 90], ['stretchEvery', 5, 180]]) {
     $(id).value = settings[id];
     $(id).onchange = () => {
       const v = Math.min(max, Math.max(min, Number($(id).value) || min));
@@ -101,7 +102,25 @@ function renderSchedule() {
   }
   $('stretchesPerBreak').value = String(settings.stretchesPerBreak);
   $('stretchesPerBreak').onchange = () => save({ stretchesPerBreak: Number($('stretchesPerBreak').value) });
-  for (const id of ['sound', 'holdInMeetings']) {
+  const HELP = {
+    strong: 'A small card slides into the corner of the page you\'re on, with a soft chime. It never takes focus, so keep working and click Start when you\'re ready. On pages where a card can\'t show (new tab, chrome:// pages, full-screen video) you get a notification instead.',
+    noticeable: 'A system notification with a chime, and an orange "!" on the toolbar icon until you respond.',
+    gentle: 'Just a system notification. Easy to miss when you are focused.',
+  };
+  $('alertStyle').value = settings.alertStyle;
+  $('alertStyleHelp').textContent = HELP[settings.alertStyle];
+  $('alertStyle').onchange = () => {
+    $('alertStyleHelp').textContent = HELP[$('alertStyle').value];
+    save({ alertStyle: $('alertStyle').value });
+  };
+  const test = async (kind) => {
+    const r = await chrome.runtime.sendMessage({ type: 'test', kind, local: true });
+    if (r?.local) toastMain(r.payload);
+    else chrome.runtime.sendMessage({ type: 'test', kind });
+  };
+  $('testPosture').onclick = () => test('posture');
+  $('testStretch').onclick = () => test('stretch');
+  for (const id of ['chime', 'holdInMeetings']) {
     $(id).checked = settings[id];
     $(id).onchange = () => save({ [id]: $(id).checked });
   }

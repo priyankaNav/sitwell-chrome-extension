@@ -90,3 +90,30 @@ button.link { border: none; background: none; color: var(--accent); padding: 0; 
 @keyframes sw-fa { 0%, 35% { opacity: 1; } 50%, 85% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes sw-fb { 0%, 35% { opacity: 0; } 50%, 85% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .stretch-fig.animate .fa { display: none; } .stretch-fig.animate .fb { animation: none; opacity: 1; } }
+
+/* stretch-break routine (shared by the toolbar popup and the fallback window) */
+.breakflow .center { text-align: center; }
+.breakflow .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
+.breakflow .progress { display: flex; gap: 4px; }
+.breakflow .progress i { width: 22px; height: 4px; border-radius: 2px; background: var(--line); }
+.breakflow .progress i.done { background: var(--accent); }
+.breakflow .figure { display: flex; justify-content: center; margin: 4px 0; }
+.breakflow .figure .stretch-fig { max-width: 190px; }
+.breakflow .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.breakflow .tag { font-size: 11px; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 10px; }
+.breakflow ol { padding-left: 20px; margin: 4px 0 8px; }
+.breakflow ol li { margin-bottom: 3px; }
+.breakflow .plan { list-style: none; padding: 0; margin: 0 0 8px; }
+.breakflow .plan li { display: flex; align-items: center; gap: 10px; padding: 3px 0; }
+.breakflow .thumb { width: 60px; height: 60px; flex: none; background: var(--bg); border-radius: 8px; }
+.breakflow .timer { display: flex; align-items: center; gap: 14px; margin: 6px 0 12px; }
+.breakflow .ring { width: 64px; height: 64px; flex: none; }
+.breakflow .ring circle { fill: none; stroke-width: 6; }
+.breakflow .ring .bg { stroke: var(--line); }
+.breakflow .ring .fg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1s linear; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.breakflow .ring text { font-size: 20px; font-weight: 600; fill: var(--text); }
+.breakflow .side { font-weight: 600; }
+.breakflow .actions { display: flex; gap: 8px; }
+.breakflow .actions button { flex: 1; }
+.breakflow .actions button.link { flex: none; padding: 8px 12px; color: var(--muted); }
+.breakflow .caution { font-size: 12px; }
